@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { apiFetch } from '@/lib/api'
+import { useTranslation } from 'react-i18next'
 
 export default function AdminHome() {
+  const { t } = useTranslation()
   const [stats, setStats] = useState({
     totalReports: 0,
     openReports: 0,
@@ -88,47 +90,47 @@ export default function AdminHome() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+        <h1 className="text-3xl font-bold">{t('admin.dashboard.title')}</h1>
         <div className="text-sm text-muted-foreground">
-          Last updated: {new Date().toLocaleDateString()}
+          {t('admin.dashboard.lastUpdated')}: {new Date().toLocaleDateString()}
         </div>
       </div>
 
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard 
-          title="Total Complaints" 
+          title={t('admin.dashboard.totalComplaints')} 
           value={stats.totalReports} 
           icon="📋" 
           color="text-primary"
-          subtitle="All time reports"
+          subtitle={t('admin.dashboard.allTimeReports')}
         />
         <StatCard 
-          title="Resolved" 
+          title={t('admin.dashboard.resolved')} 
           value={stats.resolvedReports} 
           icon="✅" 
           color="text-green-600"
-          subtitle={`${resolvedPercentage}% completion`}
+          subtitle={`${resolvedPercentage}% ${t('admin.dashboard.completion')}`}
         />
         <StatCard 
-          title="Pending" 
+          title={t('admin.dashboard.pending')} 
           value={pendingReports} 
           icon="⏳" 
           color="text-yellow-600"
-          subtitle={`${pendingPercentage}% remaining`}
+          subtitle={`${pendingPercentage}% ${t('admin.dashboard.remaining')}`}
         />
         <StatCard 
-          title="Active Users" 
+          title={t('admin.dashboard.activeUsers')} 
           value={stats.totalUsers} 
           icon="👥" 
           color="text-purple-600"
-          subtitle="Registered citizens"
+          subtitle={t('admin.dashboard.registeredCitizens')}
         />
       </div>
 
       {/* Resolved vs Pending Chart */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Complaints Status Overview</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('admin.dashboard.statusOverview')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <div className="flex items-center justify-center h-64">

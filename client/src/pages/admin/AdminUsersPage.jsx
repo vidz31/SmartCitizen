@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { apiFetch } from '@/lib/api'
 
 export default function AdminUsersPage() {
+  const { t } = useTranslation()
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
@@ -42,9 +44,9 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold mb-2">User Management</h1>
+        <h1 className="text-3xl font-bold mb-2">{t('admin.users.title')}</h1>
         <p className="text-muted-foreground">
-          Manage user accounts and roles across the platform.
+          {t('admin.users.subtitle')}
         </p>
       </div>
 
@@ -58,18 +60,18 @@ export default function AdminUsersPage() {
               : 'bg-muted text-muted-foreground hover:bg-muted/80'
               }`}
           >
-            {type === 'all' ? 'All Users' : type.charAt(0).toUpperCase() + type.slice(1)}
+            {type === 'all' ? t('admin.users.allUsers') : t(`admin.users.${type}`)}
           </button>
         ))}
       </div>
 
       {loading ? (
         <Card className="p-8 text-center text-muted-foreground">
-          Loading users...
+          {t('admin.users.loading')}
         </Card>
       ) : users.length === 0 ? (
         <Card className="p-8 text-center text-muted-foreground">
-          <p>No users found.</p>
+          <p>{t('admin.users.noUsers')}</p>
         </Card>
       ) : (
         <Card className="overflow-hidden">
@@ -77,11 +79,11 @@ export default function AdminUsersPage() {
             <table className="w-full">
               <thead className="bg-muted border-b border-border">
                 <tr>
-                  <th className="text-left px-6 py-3 font-semibold">User</th>
-                  <th className="text-left px-6 py-3 font-semibold">Email</th>
-                  <th className="text-left px-6 py-3 font-semibold">Role</th>
-                  <th className="text-left px-6 py-3 font-semibold">Joined</th>
-                  <th className="text-left px-6 py-3 font-semibold">Actions</th>
+                  <th className="text-left px-6 py-3 font-semibold">{t('admin.users.user')}</th>
+                  <th className="text-left px-6 py-3 font-semibold">{t('admin.users.email')}</th>
+                  <th className="text-left px-6 py-3 font-semibold">{t('admin.users.role')}</th>
+                  <th className="text-left px-6 py-3 font-semibold">{t('admin.users.joined')}</th>
+                  <th className="text-left px-6 py-3 font-semibold">{t('admin.users.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -108,10 +110,10 @@ export default function AdminUsersPage() {
                     </td>
                     <td className="px-6 py-4 space-x-2">
                       <Button variant="ghost" size="sm" disabled>
-                        View
+                        {t('admin.users.view')}
                       </Button>
                       <Button variant="ghost" size="sm" disabled>
-                        Edit
+                        {t('admin.users.edit')}
                       </Button>
                     </td>
                   </tr>
@@ -124,17 +126,17 @@ export default function AdminUsersPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-6">
-          <p className="text-muted-foreground text-sm mb-1">Total Users</p>
+          <p className="text-muted-foreground text-sm mb-1">{t('admin.users.totalUsers')}</p>
           <p className="text-3xl font-bold">{users.length}</p>
         </Card>
         <Card className="p-6">
-          <p className="text-muted-foreground text-sm mb-1">Citizens</p>
+          <p className="text-muted-foreground text-sm mb-1">{t('admin.users.citizens')}</p>
           <p className="text-3xl font-bold text-blue-600">
             {users.filter((u) => u.user_type === 'citizen').length}
           </p>
         </Card>
         <Card className="p-6">
-          <p className="text-muted-foreground text-sm mb-1">Officials</p>
+          <p className="text-muted-foreground text-sm mb-1">{t('admin.users.officials')}</p>
           <p className="text-3xl font-bold text-purple-600">
             {users.filter((u) => u.user_type === 'official').length}
           </p>

@@ -8,8 +8,10 @@ import { Badge } from '@/components/ui/badge'
 import { Image as ImageIcon, Send, Heart, MessageSquare, MoreHorizontal, Loader2, X } from 'lucide-react'
 import { communityApi } from '@/api/community.api'
 import { getAuthUser } from '@/lib/auth'
+import { useTranslation } from 'react-i18next'
 
 export default function CommunityPage() {
+  const { t } = useTranslation()
   const [discussions, setDiscussions] = useState([])
   const [members, setMembers] = useState([])
   const [loading, setLoading] = useState(true)
@@ -122,8 +124,8 @@ export default function CommunityPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Community Hub</h1>
-          <p className="text-muted-foreground">Connect with your neighbors in real-time.</p>
+          <h1 className="text-3xl font-bold">{t('community.title')}</h1>
+          <p className="text-muted-foreground">{t('community.subtitle')}</p>
         </div>
       </div>
 
@@ -141,13 +143,13 @@ export default function CommunityPage() {
               </Avatar>
               <div className="flex-1 space-y-3">
                 <Input
-                  placeholder="Topic Title (Optional)"
+                  placeholder={t('community.postTitle')}
                   value={newPostTitle}
                   onChange={e => setNewPostTitle(e.target.value)}
                   className="font-semibold border-none shadow-none text-lg px-0 focus-visible:ring-0"
                 />
                 <Textarea
-                  placeholder="What's happening?..."
+                  placeholder={t('community.postContent')}
                   value={newPostContent}
                   onChange={e => setNewPostContent(e.target.value)}
                   className="min-h-[80px] resize-none border-none shadow-none px-0 focus-visible:ring-0 text-base"
@@ -166,13 +168,13 @@ export default function CommunityPage() {
                   <div className="flex gap-2">
                     <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors" onClick={() => fileInputRef.current.click()}>
                       <ImageIcon className="w-5 h-5 mr-2" />
-                      Photo
+                      {t('community.addPhoto')}
                     </Button>
                     <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleImageSelect} />
                   </div>
                   <Button onClick={handlePost} disabled={posting} className="rounded-full px-6">
                     {posting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Send className="w-4 h-4 mr-2" />}
-                    Post
+                    {t('community.post')}
                   </Button>
                 </div>
               </div>
@@ -187,7 +189,7 @@ export default function CommunityPage() {
               </div>
             ) : discussions.length === 0 ? (
               <div className="text-center py-12 bg-muted/20 rounded-xl border border-dashed">
-                <p className="text-muted-foreground">No discussions yet. Start the conversation!</p>
+                <p className="text-muted-foreground">{t('community.noDiscussions')}</p>
               </div>
             ) : (
               discussions.map(post => (
@@ -201,21 +203,21 @@ export default function CommunityPage() {
         {/* Sidebar */}
         <div className="space-y-6 hidden lg:block">
           <Card className="p-6 shadow-sm">
-            <h3 className="font-semibold mb-4 text-lg">Community Stats</h3>
+            <h3 className="font-semibold mb-4 text-lg">{t('community.communityStats')}</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Total Members</span>
+                <span className="text-muted-foreground">{t('community.totalMembers')}</span>
                 <span className="font-semibold">{members.length}+</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Discussions</span>
+                <span className="text-muted-foreground">{t('community.discussions')}</span>
                 <span className="font-semibold">{discussions.length}</span>
               </div>
             </div>
           </Card>
 
           <Card className="p-6 shadow-sm">
-            <h3 className="font-semibold mb-4 text-lg">Active Members</h3>
+            <h3 className="font-semibold mb-4 text-lg">{t('community.activeMembers')}</h3>
             <div className="space-y-4">
               {members.slice(0, 5).map((member) => (
                 <div key={member.id} className="flex items-center gap-3">

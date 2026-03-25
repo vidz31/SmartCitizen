@@ -1,7 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { TrendingUp, Activity, Clock, MapPin } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export function PredictiveWidget({ predictions }) {
+    const { t } = useTranslation()
     if (!predictions) return (
         <Card className="h-full min-h-[200px] flex items-center justify-center border-dashed">
             <p className="text-muted-foreground text-sm">Loading predictions...</p>
@@ -19,6 +21,7 @@ export function PredictiveWidget({ predictions }) {
                 data={crowdRisk}
                 color="bg-indigo-500"
                 type="risk"
+                t={t}
             />
 
             {/* Waste Levels */}
@@ -28,6 +31,7 @@ export function PredictiveWidget({ predictions }) {
                 data={wasteRisk}
                 color="bg-rose-500"
                 type="risk"
+                t={t}
             />
 
             {/* Traffic */}
@@ -37,12 +41,13 @@ export function PredictiveWidget({ predictions }) {
                 data={transportDelay}
                 color="bg-amber-500"
                 type="delay"
+                t={t}
             />
         </div>
     )
 }
 
-function PredictionCard({ title, icon, data, color, type }) {
+function PredictionCard({ title, icon, data, color, type, t }) {
     if (!data) return null
 
     // Helper to format display value
@@ -51,12 +56,12 @@ function PredictionCard({ title, icon, data, color, type }) {
 
     if (type === 'risk') {
         progressValue = (data.probability || 0) * 100
-        displayValue = progressValue > 70 ? 'High Risk' : progressValue > 40 ? 'Medium Risk' : 'Low Risk'
+        displayValue = progressValue > 70 ? t('predictions.risk') + ' - High' : progressValue > 40 ? t('predictions.risk') + ' - Medium' : t('predictions.risk') + ' - Low'
     } else {
         // Delay type
         // Mocking progress for delay (e.g. 60mins max)
         progressValue = Math.min(((data.delayMinutes || 0) / 60) * 100, 100)
-        displayValue = `${data.delayMinutes} min delay`
+        displayValue = `${data.delayMinutes} min ${t('predictions.delay')}`
     }
 
     return (
@@ -87,12 +92,12 @@ function PredictionCard({ title, icon, data, color, type }) {
                             style={{ width: `${progressValue}%` }}
                         />
                     </div>
-                    <p className="text-[10px] text-muted-foreground text-right">{Math.round(progressValue)}% Severity</p>
+                    <p className="text-[10px] text-muted-foreground text-right">{Math.round(progressValue)}% {t('predictions.severity')}</p>
                 </div>
 
                 {/* Reason / Details */}
                 <div className="bg-muted/50 p-2 rounded text-xs text-muted-foreground">
-                    <span className="font-semibold text-foreground">Why: </span>
+                    <span className="font-semibold text-foreground">{t('predictions.why')}: </span>
                     {data.reason}
                     {data.timeWindow && <div className="mt-1 text-[10px] opacity-80">🕒 {data.timeWindow}</div>}
                 </div>

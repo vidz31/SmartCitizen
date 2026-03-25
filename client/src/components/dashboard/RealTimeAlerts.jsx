@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { AlertTriangle, Info, Siren } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
+import { useTranslation } from 'react-i18next'
 
 export function RealTimeAlerts() {
+    const { t } = useTranslation()
     const [alerts, setAlerts] = useState([])
 
     const fetchAlerts = async () => {
@@ -27,7 +29,7 @@ export function RealTimeAlerts() {
         <div className="space-y-4">
             <h3 className="text-lg font-semibold flex items-center gap-2">
                 <Siren className="w-5 h-5 text-red-500 animate-pulse" />
-                Live City Alerts
+                {t('dashboard.liveAlerts')}
             </h3>
 
             <div className="space-y-3">

@@ -14,13 +14,15 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import { clearAuthSession, isAdmin, isAuthenticated, getAuthUser } from '@/lib/auth'
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher'
+import { useTranslation } from 'react-i18next'
 
 const adminLinks = [
-  { href: '/admin', label: 'Dashboard', icon: BarChart3, exact: true },
-  { href: '/admin/reports', label: 'Reports', icon: FileText },
-  { href: '/admin/users', label: 'Users', icon: Users },
-  { href: '/admin/waste', label: 'Waste Management', icon: Trash2 },
-  { href: '/admin/moderation', label: 'Moderation', icon: AlertCircle },
+  { href: '/admin', labelKey: 'admin.nav.dashboard', icon: BarChart3, exact: true },
+  { href: '/admin/reports', labelKey: 'admin.nav.reports', icon: FileText },
+  { href: '/admin/users', labelKey: 'admin.nav.users', icon: Users },
+  { href: '/admin/waste', labelKey: 'admin.nav.waste', icon: Trash2 },
+  { href: '/admin/moderation', labelKey: 'admin.nav.moderation', icon: AlertCircle },
 ]
 
 export default function AdminLayout() {
@@ -28,6 +30,7 @@ export default function AdminLayout() {
   const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const user = getAuthUser()
+  const { t } = useTranslation()
 
   useEffect(() => {
     // Check if user is authenticated and has admin access
@@ -66,7 +69,7 @@ export default function AdminLayout() {
             alt="SmartCitizen"
             className="h-16 w-auto"
           />
-          <p className="text-xs text-muted-foreground mt-1">Admin Panel</p>
+          <p className="text-xs text-muted-foreground mt-1">{t('admin.panelTitle')}</p>
         </div>
 
         <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
@@ -88,7 +91,7 @@ export default function AdminLayout() {
                 }`}
               >
                 <Icon size={20} />
-                <span>{link.label}</span>
+                <span>{t(link.labelKey)}</span>
               </Link>
             )
           })}
@@ -100,7 +103,7 @@ export default function AdminLayout() {
             className="flex items-center gap-3 px-4 py-3 rounded-lg bg-gradient-to-r from-green-600 to-green-700 text-white hover:from-green-700 hover:to-green-800 transition-all"
           >
             <Home size={20} />
-            <span>Citizen View</span>
+            <span>{t('admin.citizenView')}</span>
           </Link>
         </nav>
 
@@ -109,20 +112,20 @@ export default function AdminLayout() {
             <AlertDialogTrigger asChild>
               <Button variant="ghost" className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/20">
                 <LogOut className="mr-2 h-4 w-4" />
-                Logout
+                {t('nav.logout')}
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Sign out</AlertDialogTitle>
+                <AlertDialogTitle>{t('auth.signOut')}</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Are you sure you want to sign out of the admin panel?
+                  {t('admin.signOutConfirm')}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
                 <AlertDialogAction onClick={handleLogout} className="bg-red-600 hover:bg-red-700 text-white">
-                  Yes, Logout
+                  {t('auth.confirmLogout')}
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -141,10 +144,12 @@ export default function AdminLayout() {
             {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
 
+          <LanguageSwitcher className="hidden md:flex" />
+
           <Link to="/dashboard/profile" className="flex items-center gap-4 ml-auto hover:bg-blue-200/50 p-2 rounded-lg transition-colors">
             <div className="text-right hidden md:block">
-              <p className="text-sm font-medium">{user?.full_name || 'Admin'}</p>
-              <p className="text-xs text-muted-foreground capitalize">{user?.user_type || 'official'}</p>
+              <p className="text-sm font-medium">{user?.full_name || t('user.adminFallbackName')}</p>
+              <p className="text-xs text-muted-foreground capitalize">{user?.user_type || t('user.adminFallbackRole')}</p>
             </div>
             <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
               {user?.full_name ? user.full_name.charAt(0).toUpperCase() : 'A'}

@@ -4,8 +4,10 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Link } from 'react-router-dom'
 import { apiFetch } from '@/lib/api'
+import { useTranslation } from 'react-i18next'
 
 export default function InitiativesPage() {
+  const { t } = useTranslation()
   const [initiatives, setInitiatives] = useState([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
@@ -59,13 +61,13 @@ export default function InitiativesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Community Initiatives</h1>
+          <h1 className="text-3xl font-bold mb-2">{t('initiatives.title')}</h1>
           <p className="text-muted-foreground">
-            Join or create community projects to improve your neighborhood.
+            {t('initiatives.subtitle')}
           </p>
         </div>
         <Link to="/dashboard/initiatives/new">
-          <Button>+ New Initiative</Button>
+          <Button>{t('initiatives.newInitiative')}</Button>
         </Link>
       </div>
 
@@ -79,28 +81,26 @@ export default function InitiativesPage() {
               : 'bg-muted text-muted-foreground hover:bg-muted/80'
               }`}
           >
-            {status === 'all' ? 'All Initiatives' : status.charAt(0).toUpperCase() + status.slice(1)}
+            {status === 'all' ? t('initiatives.filters.all') : status === 'active' ? t('initiatives.filters.active') : status === 'completed' ? t('initiatives.filters.completed') : t('initiatives.filters.paused')}
           </button>
         ))}
       </div>
 
       {loading ? (
         <div className="flex items-center justify-center h-96">
-          <div className="text-muted-foreground">Loading initiatives...</div>
+          <div className="text-muted-foreground">{t('initiatives.loading')}</div>
         </div>
       ) : initiatives.length === 0 ? (
         <Card className="p-12 text-center">
           <div className="text-4xl mb-4">🤝</div>
           <h3 className="text-lg font-semibold mb-2">
-            {filter === 'all' ? 'No initiatives yet' : `No ${filter} initiatives`}
+            {t('initiatives.noInitiatives')}
           </h3>
           <p className="text-muted-foreground mb-4">
-            {filter === 'all'
-              ? 'Be the first to start a community initiative!'
-              : 'Try another category or create a new initiative.'}
+            {t('initiatives.beFirst')}
           </p>
           <Link to="/dashboard/initiatives/new">
-            <Button>Start New Initiative</Button>
+            <Button>{t('initiatives.startNew')}</Button>
           </Link>
         </Card>
       ) : (

@@ -5,8 +5,11 @@ import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Clock, MapPin } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
+import { useTranslation } from 'react-i18next'
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher'
 
 export default function LandingPage() {
+  const { t } = useTranslation()
   return (
     <main className="min-h-screen bg-background relative overflow-hidden">
       {/* Navigation */}
@@ -20,12 +23,13 @@ export default function LandingPage() {
               onError={(e) => e.target.src = '/placeholder-logo.png'}
             />
           </div>
-          <div className="flex gap-4">
+          <div className="flex gap-4 items-center">
+            <LanguageSwitcher className="hidden sm:flex" />
             <Link to="/login">
-              <Button variant="ghost" className="hover:bg-gray-500/80 cursor-pointer">Sign In</Button>
+              <Button variant="ghost" className="hover:bg-gray-500/80 cursor-pointer">{t('nav.signIn')}</Button>
             </Link>
             <Link to="/signup">
-              <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg shadow-blue-500/20 cursor-pointer">Sign Up</Button>
+              <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg shadow-blue-500/20 cursor-pointer">{t('nav.signUp')}</Button>
             </Link>
           </div>
         </div>
@@ -44,16 +48,16 @@ export default function LandingPage() {
 
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <h1 className="text-5xl sm:text-7xl font-bold text-balance mb-6 tracking-tight text-foreground drop-shadow-sm">
-            Making Cities <br />
-            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Smarter Together</span>
+            {t('landing.hero.title')} <br />
+            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">{t('landing.hero.titleAccent')}</span>
           </h1>
           <p className="text-xl text-muted-foreground text-balance mb-10 max-w-2xl mx-auto leading-relaxed font-medium">
-            Connect with your city like never before. Report issues, track services, and shape the future of your neighborhood in real-time.
+            {t('landing.hero.subtitle')}
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
             <Link to="/signup">
               <Button size="lg" className="text-lg px-8 h-14 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 hover:scale-105 transition-transform shadow-xl shadow-blue-500/25 border-0">
-                Get Started
+                {t('landing.hero.cta')}
               </Button>
             </Link>
           </div>
@@ -64,17 +68,17 @@ export default function LandingPage() {
       <section className="-mt-32 relative z-20 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { title: 'Report Issues', icon: '📸', desc: 'Snap & report civic problems instantly.', img: '/issue-reporting.jpg' },
-            { title: 'Waste Tracking', icon: '♻️', desc: 'Real-time bin status & schedules.', img: '/waste-tracking.jpg' },
-            { title: 'Crowd Insights', icon: '👥', desc: 'Live crowd density & predictions.', img: '/crowd-insights.jpg' },
-            { title: 'Live Transit', icon: '🚌', desc: 'Track buses & subways in real-time.', img: '/live-transit.png' },
+            { key: 'reportIssues', icon: '📸', img: '/issue-reporting.jpg' },
+            { key: 'wasteTracking', icon: '♻️', img: '/waste-tracking.jpg' },
+            { key: 'crowdInsights', icon: '👥', img: '/crowd-insights.jpg' },
+            { key: 'liveTransit', icon: '🚌', img: '/live-transit.png' },
           ].map((feature, i) => (
             <div key={i} className="group rounded-2xl bg-card border border-border/50 overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
               <div className="relative h-48 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
                 <img
                   src={feature.img}
-                  alt={feature.title}
+                  alt={t(`landing.features.${feature.key}.title`)}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   onError={(e) => {
                     e.target.style.display = 'none'
@@ -88,8 +92,8 @@ export default function LandingPage() {
                 <div className="absolute bottom-4 left-4 z-20 text-white text-3xl">{feature.icon}</div>
               </div>
               <div className="p-6">
-                <h3 className="text-lg font-bold mb-2">{feature.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{feature.desc}</p>
+                <h3 className="text-lg font-bold mb-2">{t(`landing.features.${feature.key}.title`)}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{t(`landing.features.${feature.key}.desc`)}</p>
               </div>
             </div>
           ))}
@@ -107,7 +111,7 @@ export default function LandingPage() {
                 <div className="text-5xl font-bold bg-gradient-to-b from-foreground to-foreground/50 bg-clip-text text-transparent mb-2">
                   {stat.value}
                 </div>
-                <p className="text-muted-foreground font-medium uppercase tracking-wider text-sm">{stat.label}</p>
+                <p className="text-muted-foreground font-medium uppercase tracking-wider text-sm">{t(`landing.stats.${stat.key}`)}</p>
               </div>
             ))}
           </div>
@@ -118,8 +122,8 @@ export default function LandingPage() {
       <section className="py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Community Pulse</h2>
-            <p className="text-muted-foreground">See what's happening in your city right now.</p>
+            <h2 className="text-3xl font-bold mb-4">{t('landing.communityPulse.title')}</h2>
+            <p className="text-muted-foreground">{t('landing.communityPulse.subtitle')}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -139,7 +143,7 @@ export default function LandingPage() {
                 className="h-12 w-auto"
                 onError={(e) => e.target.src = '/placeholder-logo.png'}
               />
-              <p className="text-muted-foreground text-sm">Empowering communities through technology and transparency.</p>
+              <p className="text-muted-foreground text-sm">{t('landing.footer.tagline')}</p>
               <div className="flex gap-4">
                 {/* Social icons placeholder */}
                 <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer">𝕏</div>
@@ -149,12 +153,12 @@ export default function LandingPage() {
             </div>
             {footerLinks.map((column, idx) => (
               <div key={idx}>
-                <h4 className="font-semibold mb-4">{column.title}</h4>
+                <h4 className="font-semibold mb-4">{t(`landing.footer.${column.key}.title`)}</h4>
                 <ul className="space-y-3">
                   {column.links.map((link, linkIdx) => (
                     <li key={linkIdx}>
                       <Link to="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                        {link}
+                        {t(`landing.footer.${column.key}.links.${link}`)}
                       </Link>
                     </li>
                   ))}
@@ -163,7 +167,7 @@ export default function LandingPage() {
             ))}
           </div>
           <div className="border-t border-border/50 pt-8 text-center text-muted-foreground text-sm">
-            <p>&copy; 2026 SmartCitizen Hub. Built for the future.</p>
+            <p>{t('landing.footer.copyright')}</p>
           </div>
         </div>
       </footer>
@@ -172,6 +176,7 @@ export default function LandingPage() {
 }
 
 function ActivityFeed() {
+  const { t } = useTranslation()
   const [activities, setActivities] = useState([])
   const [loading, setLoading] = useState(true)
 
@@ -227,7 +232,7 @@ function ActivityFeed() {
   if (activities.length === 0) {
     return (
       <div className="col-span-3 text-center py-10 text-muted-foreground">
-        <p>No recent activity. Be the first to report an issue!</p>
+        <p>{t('landing.activity.empty')}</p>
       </div>
     )
   }
@@ -241,12 +246,12 @@ function ActivityFeed() {
 
         // Match content to image - use themed content for rotated images
         const contentMap = {
-          '/issue-reporting.jpg': { title: 'Street Light Maintenance', location: 'City Center', category: 'infrastructure', status: 'open' },
-          '/waste-tracking.jpg': { title: 'Overflowing Waste Bin', location: 'Market Area', category: 'waste', status: 'open' },
-          '/crowd-insights.jpg': { title: 'High Crowd Density', location: 'Downtown Plaza', category: 'crowd', status: 'open' },
-          '/live-transit.png': { title: 'Bus Schedule Update', location: 'Transit Hub', category: 'transit', status: 'open' },
-          '/community-engagement.jpg': { title: 'Community Mural Project', location: 'Public Street', category: 'community', status: 'in_progress' },
-          '/hero-smart-city.jpg': { title: 'Smart City Initiative', location: 'Vadodara', category: 'infrastructure', status: 'open' }
+          '/issue-reporting.jpg': { title: t('landing.activity.items.streetLight'), location: t('landing.activity.locations.cityCenter'), category: 'infrastructure', status: 'open' },
+          '/waste-tracking.jpg': { title: t('landing.activity.items.overflowingBin'), location: t('landing.activity.locations.marketArea'), category: 'waste', status: 'open' },
+          '/crowd-insights.jpg': { title: t('landing.activity.items.highCrowd'), location: t('landing.activity.locations.downtownPlaza'), category: 'crowd', status: 'open' },
+          '/live-transit.png': { title: t('landing.activity.items.busSchedule'), location: t('landing.activity.locations.transitHub'), category: 'transit', status: 'open' },
+          '/community-engagement.jpg': { title: t('landing.activity.items.communityMural'), location: t('landing.activity.locations.publicStreet'), category: 'community', status: 'in_progress' },
+          '/hero-smart-city.jpg': { title: t('landing.activity.items.smartCity'), location: t('landing.activity.locations.vadodara'), category: 'infrastructure', status: 'open' }
         }
 
         // Use mapped content for rotated images (when item.image is not provided)
@@ -277,7 +282,7 @@ function ActivityFeed() {
                 }}
               />
               <div className="absolute top-2 right-2">
-                <Badge variant="secondary" className="backdrop-blur-md bg-background/80 capitalize">{displayContent.category}</Badge>
+                <Badge variant="secondary" className="backdrop-blur-md bg-background/80 capitalize">{t(`categories.${displayContent.category}`)}</Badge>
               </div>
             </div>
             <div className="p-4">
@@ -293,7 +298,7 @@ function ActivityFeed() {
               </div>
               <div className="flex items-center gap-2">
                 <div className={`w-2 h-2 rounded-full ${displayContent.status === 'open' ? 'bg-yellow-500' : displayContent.status === 'in_progress' ? 'bg-blue-500' : 'bg-green-500'}`} />
-                <span className="text-xs font-medium capitalize text-muted-foreground">{displayContent.status}</span>
+                <span className="text-xs font-medium capitalize text-muted-foreground">{t(`status.${displayContent.status}`)}</span>
               </div>
             </div>
           </Card>
@@ -304,60 +309,53 @@ function ActivityFeed() {
 }
 
 const stats = [
-  { value: '12k+', label: 'Issues Resolved' },
-  { value: '1,500', label: 'Bins Monitored' },
-  { value: '50k+', label: 'Active Users' },
+  { value: '12k+', key: 'issuesResolved' },
+  { value: '1,500', key: 'binsMonitored' },
+  { value: '50k+', key: 'activeUsers' },
 ]
 
 const features = [
   {
     icon: '📸',
-    title: 'Issue Reporting',
-    description: 'Report potholes, broken lights, and other street issues directly from your mobile device.',
+    key: 'issueReporting',
   },
   {
     icon: '♻️',
-    title: 'Waste Tracking',
-    description: 'Track waste management schedules and view collection points near you.',
+    key: 'wasteTracking',
   },
   {
     icon: '👥',
-    title: 'Crowd Insights',
-    description: 'Real-time data about crowd density and traffic patterns in your area.',
+    key: 'crowdInsights',
   },
   {
     icon: '🌟',
-    title: 'Community Initiatives',
-    description: 'Participate in and create community projects to improve your neighborhood.',
+    key: 'communityInitiatives',
   },
 ]
 
 const howItWorks = [
   {
-    title: 'Report',
-    description: 'Take a photo and report issues in your neighborhood with just a few taps.',
+    key: 'report',
   },
   {
-    title: 'Track',
-    description: 'Monitor the status of your reports and see what the city is doing to fix issues.',
+    key: 'track',
   },
   {
-    title: 'Engage',
-    description: 'Participate in community discussions and initiatives to make your city better.',
+    key: 'engage',
   },
 ]
 
 const footerLinks = [
   {
-    title: 'Product',
-    links: ['Features', 'Pricing', 'Security', 'Roadmap'],
+    key: 'product',
+    links: ['features', 'pricing', 'security', 'roadmap'],
   },
   {
-    title: 'Company',
-    links: ['About', 'Blog', 'Careers', 'Contact'],
+    key: 'company',
+    links: ['about', 'blog', 'careers', 'contact'],
   },
   {
-    title: 'Legal',
-    links: ['Privacy', 'Terms', 'Cookies', 'License'],
+    key: 'legal',
+    links: ['privacy', 'terms', 'cookies', 'license'],
   },
 ]

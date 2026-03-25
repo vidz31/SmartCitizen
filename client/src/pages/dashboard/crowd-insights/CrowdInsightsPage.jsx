@@ -9,8 +9,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { useTranslation } from 'react-i18next'
 
 export default function CrowdInsightsPage() {
+  const { t } = useTranslation()
   const [insights, setInsights] = useState([])
   const [loading, setLoading] = useState(true)
   const [userLocation, setUserLocation] = useState(null)
@@ -129,9 +131,9 @@ export default function CrowdInsightsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Smart Insights</h1>
+        <h1 className="text-3xl font-bold mb-2">{t('crowd.title')}</h1>
         <p className="text-muted-foreground mb-4">
-          Real-time crowd intelligence, predictions, and safety advisories for Vadodara city.
+          {t('crowd.subtitle')}
         </p>
 
         {locationError ? (
@@ -142,31 +144,31 @@ export default function CrowdInsightsPage() {
         ) : userLocation ? (
           <div className="bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-200 p-3 rounded-md text-sm flex items-center gap-2">
             <Navigation className="h-4 w-4" />
-            Showing insights nearest to your location
+            {t('crowd.showingNearby')}
           </div>
         ) : (
           <div className="bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 p-3 rounded-md text-sm flex items-center gap-2">
             <Navigation className="h-4 w-4 animate-pulse" />
-            Locating you...
+            {t('crowd.locating')}
           </div>
         )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-6">
-          <p className="text-muted-foreground text-sm mb-1">Low Density Areas</p>
+          <p className="text-muted-foreground text-sm mb-1">{t('crowd.lowDensityAreas')}</p>
           <p className="text-3xl font-bold text-green-600">
             {insights.filter((i) => i.density_level === 'low').length}
           </p>
         </Card>
         <Card className="p-6">
-          <p className="text-muted-foreground text-sm mb-1">Medium Density Areas</p>
+          <p className="text-muted-foreground text-sm mb-1">{t('crowd.mediumDensityAreas')}</p>
           <p className="text-3xl font-bold text-yellow-600">
             {insights.filter((i) => i.density_level === 'medium').length}
           </p>
         </Card>
         <Card className="p-6">
-          <p className="text-muted-foreground text-sm mb-1">High Density Areas</p>
+          <p className="text-muted-foreground text-sm mb-1">{t('crowd.highDensityAreas')}</p>
           <p className="text-3xl font-bold text-red-600">
             {insights.filter((i) => i.density_level === 'high').length}
           </p>
@@ -175,17 +177,17 @@ export default function CrowdInsightsPage() {
 
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4">
-          {userLocation ? 'Nearby Hotspots' : 'City Hotspots'}
+          {userLocation ? t('crowd.nearbyHotspots') : t('crowd.cityHotspots')}
         </h2>
 
         {loading ? (
           <div className="text-center text-muted-foreground py-8">
-            Loading crowd insights...
+            {t('crowd.loading')}
           </div>
         ) : insights.length === 0 ? (
           <div className="text-center text-muted-foreground py-8">
-            <p>No crowd insights available yet.</p>
-            <p className="text-sm mt-2">Check back soon for real-time updates!</p>
+            <p>{t('crowd.noInsights')}</p>
+            <p className="text-sm mt-2">{t('crowd.checkBack')}</p>
           </div>
         ) : (
           <div className="space-y-4">

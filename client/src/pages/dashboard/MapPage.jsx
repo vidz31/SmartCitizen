@@ -1,15 +1,17 @@
 import { useNavigate } from 'react-router-dom'
 import { CityMap } from '@/components/map/city-map'
+import { useTranslation } from 'react-i18next'
 
 export default function MapPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold mb-2">City Map</h1>
+        <h1 className="text-3xl font-bold mb-2">{t('map.title')}</h1>
         <p className="text-muted-foreground">
-          View all reported issues and waste management points in your area.
+          {t('map.subtitle')}
         </p>
       </div>
 
@@ -19,36 +21,36 @@ export default function MapPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="p-4 bg-card rounded-lg border border-border">
-          <h3 className="font-semibold mb-2">Crowd Insights</h3>
+          <h3 className="font-semibold mb-2">{t('map.crowdInsights')}</h3>
           <p className="text-sm text-muted-foreground mb-3">
-            Real-time crowd density information for busy areas.
+            {t('map.crowdInsightsDesc')}
           </p>
-          <button onClick={()=> navigate('/dashboard/crowd-insights')} className="text-primary text-sm hover:underline">View Details →</button>
+          <button onClick={()=> navigate('/dashboard/crowd-insights')} className="text-primary text-sm hover:underline">{t('map.viewDetails')}</button>
         </div>
 
         <div className="p-4 bg-card rounded-lg border border-border">
-          <h3 className="font-semibold mb-2">Traffic Updates</h3>
+          <h3 className="font-semibold mb-2">{t('map.trafficUpdates')}</h3>
           <p className="text-sm text-muted-foreground mb-3">
-            Current traffic conditions and congestion levels.
+            {t('map.trafficUpdatesDesc')}
           </p>
           <button 
             onClick={() => navigate('/dashboard/traffic')}
             className="text-primary text-sm hover:underline"
           >
-            View Details →
+            {t('map.viewDetails')}
           </button>
         </div>
 
         <div className="p-4 bg-card rounded-lg border border-border">
-          <h3 className="font-semibold mb-2">Environmental Data</h3>
+          <h3 className="font-semibold mb-2">{t('map.environmentalData')}</h3>
           <p className="text-sm text-muted-foreground mb-3">
-            Air quality and environmental metrics for your area.
+            {t('map.environmentalDataDesc')}
           </p>
           <button 
             onClick={() => navigate('/dashboard/environmental')}
             className="text-primary text-sm hover:underline"
           >
-            View Details →
+            {t('map.viewDetails')}
           </button>
         </div>
       </div>

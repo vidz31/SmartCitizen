@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -6,6 +7,7 @@ import { moderationApi } from '@/api/moderation.api'
 import { Loader2 } from 'lucide-react'
 
 export default function AdminModerationPage() {
+  const { t } = useTranslation()
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
@@ -66,9 +68,9 @@ export default function AdminModerationPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Moderation Center</h1>
+        <h1 className="text-3xl font-bold mb-2">{t('admin.moderation.title')}</h1>
         <p className="text-muted-foreground">
-          Review and manage flagged content from the community.
+          {t('admin.moderation.subtitle')}
         </p>
       </div>
 
@@ -82,14 +84,14 @@ export default function AdminModerationPage() {
                 : 'bg-muted text-muted-foreground hover:bg-muted/80'
               }`}
           >
-            {status === 'all' ? 'All Items' : status.charAt(0).toUpperCase() + status.slice(1)}
+            {status === 'all' ? t('admin.moderation.allItems') : t(`admin.moderation.${status}`)}
           </button>
         ))}
       </div>
 
       {filteredItems.length === 0 ? (
         <Card className="p-8 text-center text-muted-foreground">
-          <p>No flagged content to review.</p>
+          <p>{t('admin.moderation.noContent')}</p>
         </Card>
       ) : (
         <div className="space-y-4">
@@ -99,32 +101,32 @@ export default function AdminModerationPage() {
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
                     <span className="text-2xl">{typeEmojis[item.contentType] || '❓'}</span>
-                    <h3 className="font-semibold">{item.contentType} Content</h3>
+                    <h3 className="font-semibold">{item.contentType} {t('admin.moderation.content')}</h3>
                   </div>
                   <p className="text-sm text-muted-foreground mb-3">
-                    Type: <span className="capitalize">{item.contentType}</span>
+                    {t('admin.moderation.type')}: <span className="capitalize">{item.contentType}</span>
                   </p>
                   <div className="space-y-1 text-sm">
                     <p>
-                      <span className="text-muted-foreground">ID: </span>
+                      <span className="text-muted-foreground">{t('admin.moderation.id')}: </span>
                       {/* Access populated contentId if available, or just the ID */}
                       {typeof item.contentId === 'object' ? (item.contentId?.title || item.contentId?.content || item.contentId?._id) : item.contentId}
                     </p>
                     <p>
-                      <span className="text-muted-foreground">Reason: </span>
+                      <span className="text-muted-foreground">{t('admin.moderation.reason')}: </span>
                       {item.reason}
                     </p>
                     <p>
-                      <span className="text-muted-foreground">Flagged by: </span>
+                      <span className="text-muted-foreground">{t('admin.moderation.flaggedBy')}: </span>
                       {item.flaggedBy?.full_name || item.flaggedBy?.email || 'User'}
                     </p>
                     <p>
-                      <span className="text-muted-foreground">Date: </span>
+                      <span className="text-muted-foreground">{t('admin.moderation.date')}: </span>
                       {new Date(item.createdAt).toLocaleString()}
                     </p>
                     {item.adminComments && (
                       <p className="mt-2 p-2 bg-muted/50 rounded text-xs">
-                        <span className="font-semibold">Admin Note:</span> {item.adminComments}
+                        <span className="font-semibold">{t('admin.moderation.adminNote')}:</span> {item.adminComments}
                       </p>
                     )}
                   </div>
@@ -141,14 +143,14 @@ export default function AdminModerationPage() {
                     onClick={() => handleAction(item._id, 'dismiss')}
                     className="bg-green-600 hover:bg-green-700"
                   >
-                    Approve (Keep Content)
+                    {t('admin.moderation.approve')}
                   </Button>
                   <Button
                     size="sm"
                     variant="destructive"
                     onClick={() => handleAction(item._id, 'reject')}
                   >
-                    Reject (Delete Content)
+                    {t('admin.moderation.reject')}
                   </Button>
                 </div>
               )}

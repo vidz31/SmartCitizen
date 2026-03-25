@@ -3,8 +3,10 @@ import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { apiFetch } from '@/lib/api'
+import { useTranslation } from 'react-i18next'
 
 export default function NotificationsPage() {
+  const { t } = useTranslation()
   const [notifications, setNotifications] = useState([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
@@ -75,14 +77,14 @@ export default function NotificationsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Notifications</h1>
+          <h1 className="text-3xl font-bold mb-2">{t('notifications.title')}</h1>
           <p className="text-muted-foreground">
-            Stay updated on your reports, initiatives, and community activity.
+            {t('notifications.subtitle')}
           </p>
         </div>
         {unreadCount > 0 && (
           <Button onClick={handleMarkAllAsRead} variant="outline">
-            Mark all as read
+            {t('notifications.markAllRead')}
           </Button>
         )}
       </div>
@@ -97,7 +99,7 @@ export default function NotificationsPage() {
               : 'bg-muted text-muted-foreground hover:bg-muted/80'
               }`}
           >
-            {type === 'all' ? 'All Notifications' : `Unread (${unreadCount})`}
+            {type === 'all' ? t('notifications.filters.all') : t('notifications.filters.unread')}
           </button>
         ))}
       </div>

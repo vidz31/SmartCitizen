@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Sparkles, BrainCircuit } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export function AiInsightsPanel({ data }) {
+    const { t } = useTranslation()
     const [displayedText, setDisplayedText] = useState('')
     const [isTyping, setIsTyping] = useState(false)
 
@@ -38,7 +40,7 @@ export function AiInsightsPanel({ data }) {
             <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-lg text-primary">
                     <Sparkles className="w-5 h-5 text-yellow-500 animate-pulse" />
-                    Today's AI Insight
+                    {t('dashboard.aiInsight')}
                 </CardTitle>
             </CardHeader>
 

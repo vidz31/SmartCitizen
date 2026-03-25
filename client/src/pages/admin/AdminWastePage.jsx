@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import 'leaflet/dist/leaflet.css'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -21,6 +22,7 @@ const STATUS_CONFIG = {
 const STATUSES = ['active', 'maintenance', 'inactive']
 
 export default function AdminWastePage() {
+  const { t } = useTranslation()
   const mapContainer = useRef(null)
   const map = useRef(null)
   const mapInitialized = useRef(false)
@@ -489,8 +491,8 @@ export default function AdminWastePage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-primary">Waste Management & Fleet Control</h1>
-        <p className="text-sm text-muted-foreground mt-2">Real-time vehicle tracking and waste collection monitoring</p>
+        <h1 className="text-3xl font-bold text-primary">{t('admin.waste.title')}</h1>
+        <p className="text-sm text-muted-foreground mt-2">{t('admin.waste.subtitle')}</p>
       </div>
 
       {error && (

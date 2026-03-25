@@ -4,8 +4,10 @@ import { Badge } from '@/components/ui/badge'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
+import { useTranslation } from 'react-i18next'
 
 export function ReportsList() {
+  const { t } = useTranslation()
   const [reports, setReports] = useState([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
@@ -76,7 +78,7 @@ export function ReportsList() {
               : 'bg-muted text-muted-foreground hover:bg-muted/80'
               }`}
           >
-            {status === 'all' ? 'All Reports' : status === 'in_progress' ? 'In Progress' : status.charAt(0).toUpperCase() + status.slice(1)}
+            {status === 'all' ? t('reports.filters.all') : status === 'in_progress' ? t('reports.filters.inProgress') : status === 'open' ? t('reports.filters.open') : t('reports.filters.resolved')}
           </button>
         ))}
       </div>
@@ -113,7 +115,7 @@ export function ReportsList() {
                     </p>
                     <div className="flex items-center gap-2 flex-wrap">
                       <Badge className={statusColors[report.status]}>
-                        {report.status === 'in_progress' ? 'In Progress' : report.status.charAt(0).toUpperCase() + report.status.slice(1)}
+                        {report.status === 'in_progress' ? t('reports.filters.inProgress') : report.status === 'open' ? t('reports.filters.open') : t('reports.filters.resolved')}
                       </Badge>
                       <span className="text-xs text-muted-foreground">
                         {new Date(report.created_at).toLocaleDateString()}

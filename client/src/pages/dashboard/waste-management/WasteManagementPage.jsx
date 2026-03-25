@@ -6,8 +6,10 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { AlertCircle } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
+import { useTranslation } from 'react-i18next'
 
 export default function WasteManagementPage() {
+  const { t } = useTranslation()
   const [wastePoints, setWastePoints] = useState([])
   const [schedules, setSchedules] = useState([])
   const [userComplaints, setUserComplaints] = useState([])
@@ -131,21 +133,21 @@ export default function WasteManagementPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Waste Management</h1>
+        <h1 className="text-3xl font-bold mb-2">{t('waste.title')}</h1>
         <p className="text-muted-foreground">
-          Find waste collection points and check schedules for your area.
+          {t('waste.subtitle')}
         </p>
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-2xl font-bold">Collection Schedule</h2>
+        <h2 className="text-2xl font-bold">{t('waste.collectionSchedule')}</h2>
         {loading ? (
           <Card className="p-8 text-center text-muted-foreground">
-            Loading schedules...
+            {t('waste.loadingSchedules')}
           </Card>
         ) : schedules.length === 0 ? (
           <Card className="p-8 text-center text-muted-foreground">
-            <p>No schedules available for your area.</p>
+            <p>{t('waste.noSchedules')}</p>
           </Card>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -154,15 +156,15 @@ export default function WasteManagementPage() {
                 <h3 className="font-semibold mb-2">{schedule.location}</h3>
                 <div className="space-y-2 text-sm">
                   <p>
-                    <span className="text-muted-foreground">Type: </span>
+                    <span className="text-muted-foreground">{t('waste.type')}: </span>
                     {schedule.type}
                   </p>
                   <p>
-                    <span className="text-muted-foreground">Day: </span>
+                    <span className="text-muted-foreground">{t('waste.day')}: </span>
                     {schedule.collection_day}
                   </p>
                   <p>
-                    <span className="text-muted-foreground">Time: </span>
+                    <span className="text-muted-foreground">{t('waste.time')}: </span>
                     {schedule.collection_time}
                   </p>
                 </div>
@@ -173,14 +175,14 @@ export default function WasteManagementPage() {
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-2xl font-bold">Disposal Points</h2>
+        <h2 className="text-2xl font-bold">{t('waste.disposalPoints')}</h2>
         {loading ? (
           <Card className="p-8 text-center text-muted-foreground">
-            Loading locations...
+            {t('waste.loadingLocations')}
           </Card>
         ) : wastePoints.length === 0 ? (
           <Card className="p-8 text-center text-muted-foreground">
-            <p>No waste points available yet.</p>
+            <p>{t('waste.noPoints')}</p>
           </Card>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -199,7 +201,7 @@ export default function WasteManagementPage() {
                   </Badge>
                 </div>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Hours: {point.hours}
+                  {t('waste.hours')}: {point.hours}
                 </p>
                 <Button
                   variant="outline"
@@ -207,7 +209,7 @@ export default function WasteManagementPage() {
                   className="w-full bg-transparent hover:bg-blue-500/80"
                   onClick={() => handleGetDirections(point.latitude, point.longitude)}
                 >
-                  Get Directions
+                  {t('waste.getDirections')}
                 </Button>
               </Card>
             ))}
@@ -219,7 +221,7 @@ export default function WasteManagementPage() {
       <Card className="p-6 bg-blue-50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900">
         <div className="flex items-center gap-2 mb-4">
           <AlertCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-          <h3 className="font-semibold text-blue-900 dark:text-blue-100">Report an Issue or Request Collection</h3>
+          <h3 className="font-semibold text-blue-900 dark:text-blue-100">{t('waste.reportIssue')}</h3>
         </div>
 
         {complaintMessage && (
@@ -235,7 +237,7 @@ export default function WasteManagementPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="text-sm font-medium text-gray-700 dark:text-gray-200 block mb-1">
-                What's the issue? *
+                {t('waste.complaintType')} *
               </label>
               <select
                 value={complaintForm.complaint_type}
@@ -243,38 +245,38 @@ export default function WasteManagementPage() {
                 className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 required
               >
-                <option value="overflowing_bin">Overflowing Bin</option>
-                <option value="collection_request">Collection Request</option>
-                <option value="damaged_facility">Damaged Facility</option>
-                <option value="improper_disposal">Improper Disposal</option>
-                <option value="other">Other Issue</option>
+                <option value="overflowing_bin">{t('waste.overflowingBin')}</option>
+                <option value="collection_request">{t('waste.collectionRequest')}</option>
+                <option value="damaged_facility">{t('waste.damagedFacility')}</option>
+                <option value="improper_disposal">{t('waste.improperDisposal')}</option>
+                <option value="other">{t('waste.otherIssue')}</option>
               </select>
             </div>
 
             <div>
               <label className="text-sm font-medium text-gray-700 dark:text-gray-200 block mb-1">
-                Priority *
+                {t('waste.priority')} *
               </label>
               <select
                 value={complaintForm.priority}
                 onChange={(e) => setComplaintForm({ ...complaintForm, priority: e.target.value })}
                 className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               >
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-                <option value="urgent">Urgent</option>
+                <option value="low">{t('waste.low')}</option>
+                <option value="medium">{t('waste.medium')}</option>
+                <option value="high">{t('waste.high')}</option>
+                <option value="urgent">{t('waste.urgent')}</option>
               </select>
             </div>
           </div>
 
           <div>
             <label className="text-sm font-medium text-gray-700 dark:text-gray-200 block mb-1">
-              Title *
+              {t('waste.complaintTitle')} *
             </label>
             <Input
               type="text"
-              placeholder="Brief title of your issue"
+              placeholder={t('waste.titlePlaceholder')}
               value={complaintForm.title}
               onChange={(e) => setComplaintForm({ ...complaintForm, title: e.target.value })}
               className="bg-background"
@@ -284,10 +286,10 @@ export default function WasteManagementPage() {
 
           <div>
             <label className="text-sm font-medium text-gray-700 dark:text-gray-200 block mb-1">
-              Description *
+              {t('waste.complaintDesc')} *
             </label>
             <Textarea
-              placeholder="Describe the issue in detail..."
+              placeholder={t('waste.descPlaceholder')}
               value={complaintForm.description}
               onChange={(e) => setComplaintForm({ ...complaintForm, description: e.target.value })}
               className="bg-background min-h-24"
@@ -298,11 +300,11 @@ export default function WasteManagementPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="text-sm font-medium text-gray-700 dark:text-gray-200 block mb-1">
-                Location
+                {t('waste.location')}
               </label>
               <Input
                 type="text"
-                placeholder="Nearest area or landmark"
+                placeholder={t('waste.locationPlaceholder')}
                 value={complaintForm.location_name}
                 onChange={(e) => setComplaintForm({ ...complaintForm, location_name: e.target.value })}
                 className="bg-background"
@@ -311,11 +313,11 @@ export default function WasteManagementPage() {
 
             <div>
               <label className="text-sm font-medium text-gray-700 dark:text-gray-200 block mb-1">
-                District
+                {t('waste.district')}
               </label>
               <Input
                 type="text"
-                placeholder="Your district"
+                placeholder={t('waste.districtPlaceholder')}
                 value={complaintForm.district}
                 onChange={(e) => setComplaintForm({ ...complaintForm, district: e.target.value })}
                 className="bg-background"
@@ -325,11 +327,11 @@ export default function WasteManagementPage() {
 
           <div>
             <label className="text-sm font-medium text-gray-700 dark:text-gray-200 block mb-1">
-              Phone Number (Optional)
+              {t('waste.phone')}
             </label>
             <Input
               type="tel"
-              placeholder="Your contact number"
+              placeholder={t('waste.phonePlaceholder')}
               value={complaintForm.phone}
               onChange={(e) => setComplaintForm({ ...complaintForm, phone: e.target.value })}
               className="bg-background"
@@ -341,19 +343,19 @@ export default function WasteManagementPage() {
             className="w-full bg-blue-600 hover:bg-blue-700"
             disabled={submittingComplaint}
           >
-            {submittingComplaint ? 'Submitting...' : 'Submit Report'}
+            {submittingComplaint ? t('waste.submitting') : t('waste.submit')}
           </Button>
         </form>
       </Card>
 
       {/* Your Complaints History */}
       <Card className="p-6">
-        <h3 className="font-semibold mb-4 text-lg">Your Complaint History</h3>
+        <h3 className="font-semibold mb-4 text-lg">{t('waste.complaintHistory')}</h3>
 
         {loading ? (
-          <p className="text-sm text-muted-foreground">Loading...</p>
+          <p className="text-sm text-muted-foreground">{t('waste.loading')}</p>
         ) : userComplaints.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No complaints submitted yet</p>
+          <p className="text-sm text-muted-foreground">{t('waste.noComplaints')}</p>
         ) : (
           <div className="space-y-3">
             {userComplaints.map((complaint) => (
@@ -388,7 +390,7 @@ export default function WasteManagementPage() {
                 )}
 
                 <p className="text-xs text-muted-foreground mt-2">
-                  Submitted: {new Date(complaint.createdAt).toLocaleDateString()} at {new Date(complaint.createdAt).toLocaleTimeString()}
+                  {t('waste.submitted')}: {new Date(complaint.createdAt).toLocaleDateString()} at {new Date(complaint.createdAt).toLocaleTimeString()}
                 </p>
               </div>
             ))}
@@ -397,13 +399,13 @@ export default function WasteManagementPage() {
       </Card>
 
       <Card className="p-6 bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900">
-        <h3 className="font-semibold mb-3 text-green-900 dark:text-green-100">Waste Management Tips</h3>
+        <h3 className="font-semibold mb-3 text-green-900 dark:text-green-100">{t('waste.tips')}</h3>
         <ul className="text-sm text-green-800 dark:text-green-200 space-y-2">
-          <li>✓ Separate waste according to local guidelines</li>
-          <li>✓ Check collection schedules regularly</li>
-          <li>✓ Arrive at collection points early</li>
-          <li>✓ Report overflowing or damaged bins</li>
-          <li>✓ Participate in community cleanup events</li>
+          <li>✓ {t('waste.tip1')}</li>
+          <li>✓ {t('waste.tip2')}</li>
+          <li>✓ {t('waste.tip3')}</li>
+          <li>✓ {t('waste.tip4')}</li>
+          <li>✓ {t('waste.tip5')}</li>
         </ul>
       </Card>
     </div>

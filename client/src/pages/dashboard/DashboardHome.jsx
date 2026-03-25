@@ -8,8 +8,10 @@ import { Link } from 'react-router-dom'
 import { Activity, RefreshCcw, AlertCircle } from 'lucide-react'
 import { useDashboardData } from '@/hooks/useDashboardData'
 import { getAuthUser } from '@/lib/auth'
+import { useTranslation } from 'react-i18next'
 
 export default function DashboardHome() {
+  const { t } = useTranslation()
   const { data, loading, error, lastUpdated, refresh } = useDashboardData()
   const user = getAuthUser()
 
@@ -18,7 +20,7 @@ export default function DashboardHome() {
     return (
       <div className="flex h-[80vh] items-center justify-center flex-col gap-4">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-        <p className="text-muted-foreground animate-pulse">Initializing AI Dashboard...</p>
+        <p className="text-muted-foreground animate-pulse">{t('dashboard.loading')}</p>
       </div>
     )
   }
@@ -28,11 +30,11 @@ export default function DashboardHome() {
     return (
       <div className="flex h-[80vh] items-center justify-center flex-col gap-4 text-center">
         <AlertCircle className="w-12 h-12 text-red-500" />
-        <h2 className="text-xl font-bold">Failed to load dashboard</h2>
+        <h2 className="text-xl font-bold">{t('dashboard.loadError')}</h2>
         <p className="text-muted-foreground max-w-md">
           Error: {error.message || "Unknown error"} {error.status && `(Status: ${error.status})`}
         </p>
-        <Button onClick={refresh}>Try Again</Button>
+        <Button onClick={refresh}>{t('dashboard.tryAgain')}</Button>
       </div>
     )
   }
@@ -43,14 +45,14 @@ export default function DashboardHome() {
       {/* Header with Auto-Refresh Indicator */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Welcome, {user?.full_name?.split(' ')[0] || 'Citizen'}! 👋</h2>
+          <h2 className="text-3xl font-bold tracking-tight">{t('dashboard.welcome', { name: user?.full_name?.split(' ')[0] || 'Citizen' })} 👋</h2>
           <p className="text-muted-foreground">
-            Here is your personalized city overview.
+            {t('dashboard.subtitle')}
           </p>
         </div>
         <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-3 py-1 rounded-full">
           <RefreshCcw className="w-3 h-3" />
-          Updated {lastUpdated?.toLocaleTimeString()}
+          {t('dashboard.updated')} {lastUpdated?.toLocaleTimeString()}
         </div>
       </div>
 
@@ -69,33 +71,33 @@ export default function DashboardHome() {
         {/* Left Col: Predictions & Charts (4 cols) */}
         <div className="md:col-span-4 space-y-6">
           <h3 className="text-lg font-semibold flex items-center gap-2">
-            <Activity className="w-4 h-4 text-primary" /> Predictive Analytics
+            <Activity className="w-4 h-4 text-primary" /> {t('dashboard.predictiveAnalytics')}
           </h3>
           <PredictiveWidget predictions={data.predictions} />
 
           {/* Quick Actions Panel */}
           <div className="grid grid-cols-2 gap-4">
             <ActionCard
-              title="Report Issue"
-              desc="Submit a new complaint"
+              title={t('dashboard.actions.reportIssue')}
+              desc={t('dashboard.actions.reportIssueDesc')}
               to="/dashboard/reports/new"
               gradient="from-blue-500/10 to-blue-600/5"
             />
             <ActionCard
-              title="Track Status"
-              desc="View report history"
+              title={t('dashboard.actions.trackStatus')}
+              desc={t('dashboard.actions.trackStatusDesc')}
               to="/dashboard/reports"
               gradient="from-emerald-500/10 to-emerald-600/5"
             />
             <ActionCard
-              title="Transit"
-              desc="Check live schedules"
+              title={t('dashboard.actions.transit')}
+              desc={t('dashboard.actions.transitDesc')}
               to="/dashboard/transit"
               gradient="from-violet-500/10 to-violet-600/5"
             />
             <ActionCard
-              title="Waste Map"
-              desc="Find disposal points"
+              title={t('dashboard.actions.wasteMap')}
+              desc={t('dashboard.actions.wasteMapDesc')}
               to="/dashboard/waste-management"
               gradient="from-amber-500/10 to-amber-600/5"
             />
@@ -106,7 +108,7 @@ export default function DashboardHome() {
         <div className="md:col-span-3">
           <Card className="h-full">
             <CardHeader>
-              <CardTitle>Recent Activity</CardTitle>
+              <CardTitle>{t('dashboard.recentActivity')}</CardTitle>
             </CardHeader>
             <CardContent>
               {data.summary?.nearby ? (
@@ -120,10 +122,10 @@ export default function DashboardHome() {
                       </div>
                     </div>
                   ))}
-                  {data.summary.nearby.length === 0 && <p className="text-muted-foreground">No recent nearby activity.</p>}
+                  {data.summary.nearby.length === 0 && <p className="text-muted-foreground">{t('dashboard.noActivity')}</p>}
                 </div>
               ) : (
-                <p className="text-muted-foreground">Loading activity...</p>
+                <p className="text-muted-foreground">{t('dashboard.loadingActivity')}</p>
               )}
             </CardContent>
           </Card>

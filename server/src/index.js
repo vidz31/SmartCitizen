@@ -26,6 +26,8 @@ import transitRoutes from './routes/transitRoutes.js'
 import moderationRoutes from './routes/moderationRoutes.js'
 import chatRoutes from './routes/chat.routes.js'
 import { authenticateToken } from './middleware/auth.js'
+import { i18nMiddleware } from './middleware/i18n.js'
+import { translateService } from './services/translationService.js'
 
 dotenv.config()
 console.log("Loaded Mongo URI:", process.env.MONGODB_URI)
@@ -37,6 +39,9 @@ const upload = multer({ storage: multer.memoryStorage() })
 app.use(cors())
 app.use(express.json({ limit: '5mb' }))
 app.use(express.urlencoded({ extended: true }))
+
+// i18n middleware - adds req.lang and req.t() translation helper
+app.use(i18nMiddleware)
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev_secret'
 
@@ -340,14 +345,16 @@ app.get('/api/reports', authenticateToken, async (req, res) => {
       ])
     }
 
-    return res.json(
-      reports.map((report) => ({
+    const formattedReports = reports.map((report) => ({
         ...report,
         _id: report._id.toString(),
         createdAt: report.createdAt.toISOString(),
         updatedAt: report.updatedAt.toISOString(),
       }))
-    )
+
+    // Translate reports based on Accept-Language header
+    const translatedReports = translateService.translateData(formattedReports, req.lang)
+    return res.json(translatedReports)
   } catch (error) {
     console.error('Get User Reports Error:', error)
     res.json([])
@@ -476,7 +483,9 @@ app.get("/api/admin/reports", authenticateToken, async (req, res) => {
       updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : (r.updatedAt?.toISOString?.() || new Date().toISOString()),
     }));
 
-    return res.json(formattedReports);
+    // Translate reports based on Accept-Language header
+    const translatedReports = translateService.translateData(formattedReports, req.lang)
+    return res.json(translatedReports);
   } catch (error) {
     console.error("Get All Reports Admin Error:", error);
     return res.status(500).json({ error: error.message });
@@ -972,14 +981,16 @@ app.get('/api/notifications', authenticateToken, async (req, res) => {
     await connectDB()
     const notifications = await Notification.find({ user_id: req.user.sub }).sort({ createdAt: -1 }).lean()
 
-    return res.json(
-      notifications.map((notif) => ({
-        ...notif,
-        _id: notif._id.toString(),
-        user_id: notif.user_id.toString(),
-        createdAt: notif.createdAt.toISOString(),
-      }))
-    )
+    const formattedNotifications = notifications.map((notif) => ({
+      ...notif,
+      _id: notif._id.toString(),
+      user_id: notif.user_id.toString(),
+      createdAt: notif.createdAt.toISOString(),
+    }))
+
+    // Translate notifications based on Accept-Language header
+    const translatedNotifications = translateService.translateData(formattedNotifications, req.lang)
+    return res.json(translatedNotifications)
   } catch (error) {
     console.error('Get Notifications Error:', error)
     return res.json([])
@@ -1498,15 +1509,17 @@ app.get('/api/waste/schedules', async (req, res) => {
       }
     }
 
-    return res.json(
-      schedules.map((s) => ({
+    const formattedSchedules = schedules.map((s) => ({
         id: s._id.toString(),
         location: s.location_name,
         collection_day: s.collection_day,
         collection_time: s.collection_time,
         type: s.waste_type,
       }))
-    )
+
+    // Translate schedules based on Accept-Language header
+    const translatedSchedules = translateService.translateData(formattedSchedules, req.lang)
+    return res.json(translatedSchedules)
   } catch (error) {
     console.error('Get Waste Schedules Error:', error)
     return res.json([])

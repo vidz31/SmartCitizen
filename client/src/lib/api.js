@@ -1,4 +1,5 @@
 import { getAuthToken } from './auth.js'
+import { getAppLanguage } from '@/i18n'
 
 export async function apiFetch(path, options = {}) {
   const token = getAuthToken()
@@ -6,6 +7,8 @@ export async function apiFetch(path, options = {}) {
     ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
     ...(options.headers || {}),
   }
+
+  headers['Accept-Language'] = getAppLanguage()
 
   if (token) {
     headers.Authorization = `Bearer ${token}`

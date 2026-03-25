@@ -27,10 +27,12 @@ import {
     AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import { clearAuthSession, getAuthUser, isAdmin } from '@/lib/auth'
+import { useTranslation } from 'react-i18next'
 
 export function Sidebar({ open, setOpen, onLogout }) {
     const user = getAuthUser()
     const showAdminLink = isAdmin()
+    const { t } = useTranslation()
 
     return (
         <>
@@ -62,20 +64,20 @@ export function Sidebar({ open, setOpen, onLogout }) {
                                 className="flex items-center gap-3 px-4 py-3 mb-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium hover:from-blue-700 hover:to-blue-800 transition-all"
                             >
                                 <ShieldCheck size={20} />
-                                Admin Panel
+                                {t('nav.adminPanel')}
                             </Link>
                             <div className="h-px bg-border my-2"></div>
                         </>
                     )}
-                    <SidebarLink to="/dashboard" label="Dashboard" icon={<LayoutDashboard size={20} />} exact />
-                    <SidebarLink to="/dashboard/reports" label="My Reports" icon={<FileText size={20} />} />
-                    <SidebarLink to="/dashboard/map" label="City Map" icon={<Map size={20} />} />
-                    <SidebarLink to="/dashboard/crowd-insights" label="Crowd Insights" icon={<Users size={20} />} />
-                    <SidebarLink to="/dashboard/transit" label="Transit System" icon={<Bus size={20} />} />
-                    <SidebarLink to="/dashboard/waste-management" label="Waste Management" icon={<Trash2 size={20} />} />
-                    <SidebarLink to="/dashboard/initiatives" label="Initiatives" icon={<Lightbulb size={20} />} />
-                    <SidebarLink to="/dashboard/community" label="Community" icon={<MessageSquare size={20} />} />
-                    <SidebarLink to="/dashboard/notifications" label="Notifications" icon={<Bell size={20} />} />
+                    <SidebarLink to="/dashboard" label={t('nav.dashboard')} icon={<LayoutDashboard size={20} />} exact />
+                    <SidebarLink to="/dashboard/reports" label={t('nav.myReports')} icon={<FileText size={20} />} />
+                    <SidebarLink to="/dashboard/map" label={t('nav.cityMap')} icon={<Map size={20} />} />
+                    <SidebarLink to="/dashboard/crowd-insights" label={t('nav.crowdInsights')} icon={<Users size={20} />} />
+                    <SidebarLink to="/dashboard/transit" label={t('nav.transitSystem')} icon={<Bus size={20} />} />
+                    <SidebarLink to="/dashboard/waste-management" label={t('nav.wasteManagement')} icon={<Trash2 size={20} />} />
+                    <SidebarLink to="/dashboard/initiatives" label={t('nav.initiatives')} icon={<Lightbulb size={20} />} />
+                    <SidebarLink to="/dashboard/community" label={t('nav.community')} icon={<MessageSquare size={20} />} />
+                    <SidebarLink to="/dashboard/notifications" label={t('nav.notifications')} icon={<Bell size={20} />} />
                 </nav>
 
                 <div className="p-4 border-t border-border">
@@ -83,20 +85,20 @@ export function Sidebar({ open, setOpen, onLogout }) {
                         <AlertDialogTrigger asChild>
                             <Button variant="ghost" className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/20">
                                 <LogOut className="mr-2 h-4 w-4" />
-                                Logout
+                                {t('nav.logout')}
                             </Button>
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                             <AlertDialogHeader>
-                                <AlertDialogTitle>Sign out</AlertDialogTitle>
+                                <AlertDialogTitle>{t('auth.signOut')}</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                    Are you sure you want to sign out of your account?
+                                    {t('auth.signOutConfirm')}
                                 </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
                                 <AlertDialogAction onClick={onLogout} className="bg-red-600 hover:bg-red-700 text-white">
-                                    Yes, Logout
+                                    {t('auth.confirmLogout')}
                                 </AlertDialogAction>
                             </AlertDialogFooter>
                         </AlertDialogContent>

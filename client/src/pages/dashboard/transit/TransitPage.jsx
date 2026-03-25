@@ -3,8 +3,10 @@ import { TransitMap } from '@/components/transit/transit-map'
 import { Card } from '@/components/ui/card'
 import { Bus, Train, AlertTriangle, Clock } from 'lucide-react'
 import { transitApi } from '@/api/transit.api'
+import { useTranslation } from 'react-i18next'
 
 export default function TransitPage() {
+  const { t } = useTranslation()
   const [stats, setStats] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -47,8 +49,8 @@ export default function TransitPage() {
   return (
     <div className="space-y-8">
       <div className="space-y-1">
-        <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">Transit System</h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400">Real-time tracking of city bus routes across Vadodara</p>
+        <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">{t('transit.title')}</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{t('transit.subtitle')}</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
@@ -57,7 +59,7 @@ export default function TransitPage() {
           <div className="p-6 space-y-3">
             <div className="flex items-start justify-between">
               <div className="flex-1">
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-400 tracking-normal">Active Vehicles</p>
+                <p className="text-xs font-medium text-slate-600 dark:text-slate-400 tracking-normal">{t('transit.activeVehicles')}</p>
                 <h3 className="text-3xl font-bold text-slate-900 dark:text-slate-50 mt-1">
                   {loading ? '...' : stats?.activeVehicles || 142}
                 </h3>

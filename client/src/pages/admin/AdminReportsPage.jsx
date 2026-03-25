@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { apiFetch } from '@/lib/api'
+import { useTranslation } from 'react-i18next'
 
 export default function AdminReportsPage() {
+  const { t } = useTranslation()
   const [reports, setReports] = useState([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
@@ -72,9 +74,9 @@ export default function AdminReportsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Reports Management</h1>
+        <h1 className="text-3xl font-bold mb-2">{t('admin.reports.title')}</h1>
         <p className="text-muted-foreground">
-          View and manage all reports submitted by the community.
+          {t('admin.reports.subtitle')}
         </p>
       </div>
 

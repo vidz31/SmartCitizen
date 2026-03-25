@@ -4,11 +4,14 @@ import { Menu, X } from 'lucide-react'
 import { clearAuthSession, getAuthUser } from '@/lib/auth'
 import { Sidebar } from '@/components/layout/Sidebar'
 import SmartChatbot from '@/components/SmartChatbot'
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher'
+import { useTranslation } from 'react-i18next'
 
 export default function DashboardLayout() {
   const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const user = getAuthUser()
+  const { t } = useTranslation()
 
   const handleLogout = () => {
     clearAuthSession()
@@ -30,11 +33,12 @@ export default function DashboardLayout() {
             {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
 
+          <LanguageSwitcher className="hidden md:flex" />
 
           <Link to="/dashboard/profile" className="flex items-center gap-4 ml-auto p-2 rounded-lg hover:bg-blue-200/50 transition-colors">
             <div className="text-right hidden md:block">
-              <p className="text-sm font-medium">{user?.full_name || 'User'}</p>
-              <p className="text-xs text-muted-foreground capitalize">{user?.user_type || 'citizen'}</p>
+              <p className="text-sm font-medium">{user?.full_name || t('user.fallbackName')}</p>
+              <p className="text-xs text-muted-foreground capitalize">{user?.user_type || t('user.fallbackRole')}</p>
             </div>
             <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
               {user?.full_name ? user.full_name.charAt(0).toUpperCase() : 'U'}

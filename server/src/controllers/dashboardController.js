@@ -1,6 +1,6 @@
 import { dashboardService } from '../services/dashboardService.js'
 import { alertService } from '../services/alertService.js'
-
+import { translateService } from '../services/translationService.js'
 
 import User from '../models/User.js'
 
@@ -13,7 +13,9 @@ export const getDashboardAlerts = async (req, res) => {
         }
 
         const alerts = await alertService.getActiveAlerts(userLocation)
-        res.json(alerts)
+        // Translate alerts based on Accept-Language header
+        const translatedAlerts = translateService.translateData(alerts, req.lang)
+        res.json(translatedAlerts)
     } catch (error) {
         console.error('Alerts Error:', error)
         res.status(500).json({ error: 'Failed to fetch alerts' })
@@ -27,10 +29,14 @@ export const getDashboardSummary = async (req, res) => {
 
         if (userRole === 'admin' || userRole === 'official') {
             const summary = await dashboardService.getAdminSummary()
-            return res.json(summary)
+            // Translate summary data
+            const translatedSummary = translateService.translateDashboardSummary(summary, req.lang)
+            return res.json(translatedSummary)
         } else {
             const summary = await dashboardService.getCitizenSummary(userId)
-            return res.json(summary)
+            // Translate summary data
+            const translatedSummary = translateService.translateDashboardSummary(summary, req.lang)
+            return res.json(translatedSummary)
         }
     } catch (error) {
         console.error('Dashboard Summary Error:', error)
